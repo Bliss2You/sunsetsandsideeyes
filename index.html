@@ -548,13 +548,13 @@
       });
     }
 
-    // Live Click & Visit Counter
-    const NAMESPACE = "sunsetsandsideeyes-live";
+    // Live Click & Visit Counter (via active Count API)
+    const PREFIX = "sunsetsandsideeyes_2026_";
     const SECRET_KEY = "lovelysouls2026";
-    const COUNTER_BASE = "https://api.counterapi.dev/v1";
+    const COUNTER_BASE = "https://countapi.mileshilliard.com/api/v1";
 
     function trackEvent(metric) {
-      fetch(`${COUNTER_BASE}/${NAMESPACE}/${metric}/up`).catch(() => {});
+      fetch(`${COUNTER_BASE}/hit/${PREFIX}${metric}`).catch(() => {});
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -565,9 +565,9 @@
       const metrics = ["visits", "facebook", "instagram", "tiktok", "youtube", "email", "copies", "messages"];
       metrics.forEach(async (m) => {
         try {
-          const res = await fetch(`${COUNTER_BASE}/${NAMESPACE}/${m}`);
+          const res = await fetch(`${COUNTER_BASE}/get/${PREFIX}${m}`);
           const data = await res.json();
-          document.getElementById(`stat-${m}`).textContent = data.count || 0;
+          document.getElementById(`stat-${m}`).textContent = Number(data.value) || 0;
         } catch (e) {}
       });
     } else {
