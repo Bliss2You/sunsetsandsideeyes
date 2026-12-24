@@ -288,6 +288,28 @@
       transform: translateY(-1px);
     }
 
+    .quote-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+    .copy-btn {
+      background: rgba(255, 209, 148, 0.14);
+      border: 1px solid rgba(255, 209, 148, 0.32);
+      color: #ffd194;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 209, 148, 0.28);
+      transform: translateY(-1px);
+    }
+    
     /* Mobile Responsive Stacking */
     @media (max-width: 980px) {
       .page-layout { flex-direction: column; align-items: center; }
@@ -364,7 +386,10 @@
           <h2>🌅 Today’s Uplifting &amp; Motivational Quote</h2>
           <p class="side-quote" id="uplifting-quote"></p>
         </div>
-        <button type="button" class="shuffle-btn" onclick="nextQuote('uplifting')">✨ Another ray of sunshine</button>
+        <div class="quote-actions">
+          <button type="button" class="shuffle-btn" onclick="nextQuote('uplifting')">✨ Another ray of sunshine</button>
+          <button type="button" class="copy-btn" onclick="copyQuote('uplifting-quote', this)">📋 Copy quote to share</button>
+        </div>
       </aside>
 
       <aside class="side-card">
@@ -372,11 +397,12 @@
           <h2>👀 Today’s Side-Eye</h2>
           <p class="side-quote" id="sideeye-quote"></p>
         </div>
-        <button type="button" class="shuffle-btn" onclick="nextQuote('sideeye')">👀 Another side-eye</button>
+        <div class="quote-actions">
+          <button type="button" class="shuffle-btn" onclick="nextQuote('sideeye')">👀 Another side-eye</button>
+          <button type="button" class="copy-btn" onclick="copyQuote('sideeye-quote', this)">📋 Copy quote to share</button>
+        </div>
       </aside>
     </div>
-
-  </div>
 
   <script>
     const upliftingQuotes = [
@@ -501,7 +527,19 @@
         document.getElementById("sideeye-quote").textContent = sideEyeQuotes[sideEyeIdx];
       }
     }
-
+    
+    function copyQuote(elementId, btn) {
+      const quoteText = document.getElementById(elementId).textContent;
+      const shareText = `${quoteText}\n— Sunsets & Side-Eyes™ (sunsetsandsideeyes.com)`;
+      navigator.clipboard.writeText(shareText).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = "✅ Copied to share!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      });
+    }
+    
     const form = document.getElementById("contact-form");
     const statusBox = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
