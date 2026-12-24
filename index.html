@@ -14,12 +14,12 @@
   <meta property="og:url" content="https://sunsetsandsideeyes.com">
   <meta property="og:title" content="Sunsets & Side-Eyes">
   <meta property="og:description" content="Warm Hearts. Dry Humour. A little sunshine and the occasional side-eye.">
-  <meta property="og:image" content="https://sunsetsandsideeyes.com">
+  <meta property="og:image" content="https://sunsetsandsideeyes.com/og-preview-v3.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sunsets & Side-Eyes">
   <meta name="twitter:description" content="Warm Hearts. Dry Humour. A little sunshine and the occasional side-eye.">
-  <meta name="twitter:image" content="https://sunsetsandsideeyes.com">
+  <meta name="twitter:image" content="https://sunsetsandsideeyes.com/og-preview-v3.png">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,6 +27,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       background-color: #1f1135;
@@ -41,6 +42,46 @@
       padding: 18px 20px;
     }
 
+    /* Secret Owner Mini Dashboard */
+    .admin-dashboard {
+      display: none;
+      background: rgba(20, 12, 32, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 209, 148, 0.45);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin: 0 auto 18px;
+      max-width: 1220px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .admin-dashboard h2 {
+      font-size: 1.02rem;
+      color: #ffd194;
+      margin-bottom: 12px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+    .stat-num {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ff8e72;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: #f3e6e8;
+    }
     /* 3-Column No-Scroll Desktop Layout */
     .page-layout {
       display: flex;
@@ -50,7 +91,6 @@
       width: 100%;
       max-width: 1220px;
     }
-
     .left-column, .right-column {
       flex: 1;
       max-width: 330px;
@@ -58,8 +98,6 @@
       flex-direction: column;
       gap: 16px;
     }
-
-    /* Shared Glass Styling */
     .card, .side-card, .form-card {
       background: rgba(20, 12, 32, 0.78);
       backdrop-filter: blur(12px);
@@ -95,17 +133,13 @@
       font-size: 0.90rem;
     }
     .form-card input[type="text"]::placeholder,
-    .form-card textarea::placeholder {
-      color: rgba(255, 255, 255, 0.55);
-    }
+    .form-card textarea::placeholder { color: rgba(255, 255, 255, 0.55); }
     .form-card input[type="text"]:focus,
     .form-card textarea:focus {
       outline: none;
       border-color: #ff8e72;
       background: rgba(255, 255, 255, 0.12);
     }
-
-    /* Permission Checkboxes */
     .checkbox-group {
       display: flex;
       flex-direction: column;
@@ -130,7 +164,6 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     .form-card button {
       width: 100%;
       padding: 12px;
@@ -143,10 +176,7 @@
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .form-card button:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-    }
+    .form-card button:hover { transform: translateY(-2px); opacity: 0.95; }
     .form-status {
       display: none;
       margin-top: 12px;
@@ -160,7 +190,7 @@
       line-height: 1.4;
     }
 
-    /* Center Column: Main Hub Card */
+    /* Center & Right Columns */
     .card {
       flex: 1.25;
       max-width: 440px;
@@ -179,11 +209,7 @@
       display: block;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
     }
-    .welcome {
-      font-size: 0.98rem;
-      color: #f3e6e8;
-      margin-bottom: 12px;
-    }
+    .welcome { font-size: 0.98rem; color: #f3e6e8; margin-bottom: 12px; }
     .dual-logos {
       display: flex;
       justify-content: center;
@@ -200,9 +226,7 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       transition: transform 0.2s ease;
     }
-    .dual-logos img:hover {
-      transform: scale(1.05);
-    }
+    .dual-logos img:hover { transform: scale(1.05); }
     .motto {
       font-style: italic;
       font-size: 0.86rem;
@@ -213,11 +237,7 @@
       margin-bottom: 16px;
       line-height: 1.55;
     }
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .links { display: flex; flex-direction: column; gap: 9px; }
     .links a {
       display: block;
       text-decoration: none;
@@ -230,18 +250,10 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    .links a:hover {
-      background: rgba(255, 142, 114, 0.35);
-      transform: translateY(-2px);
-    }
-    footer {
-      margin-top: 16px;
-      font-size: 0.80rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    .links a:hover { background: rgba(255, 142, 114, 0.35); transform: translateY(-2px); }
+    footer { margin-top: 16px; font-size: 0.80rem; color: rgba(255, 255, 255, 0.65); }
     footer a { color: #ffd194; text-decoration: none; }
 
-    /* Right Column: Stacked Quote Cards */
     .side-card {
       flex: 1;
       padding: 20px 18px;
@@ -250,19 +262,13 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .side-card h2 {
-      font-size: 0.98rem;
-      color: #ffd194;
-      margin-bottom: 10px;
-      letter-spacing: 0.2px;
-      line-height: 1.3;
-    }
+    .side-card h2 { font-size: 0.98rem; color: #ffd194; margin-bottom: 10px; line-height: 1.3; }
     .side-quote {
       font-style: italic;
       font-size: 0.89rem;
       color: #f6e8ea;
       background: rgba(255, 255, 255, 0.06);
-      padding: 12px 12px;
+      padding: 12px;
       border-radius: 12px;
       line-height: 1.5;
       margin-bottom: 12px;
@@ -271,6 +277,7 @@
       align-items: center;
       justify-content: center;
     }
+    .quote-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
     .shuffle-btn {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -280,20 +287,9 @@
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      align-self: center;
       transition: background 0.15s ease, transform 0.15s ease;
     }
-    .shuffle-btn:hover {
-      background: rgba(255, 142, 114, 0.3);
-      transform: translateY(-1px);
-    }
-
-    .quote-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-    }
+    .shuffle-btn:hover { background: rgba(255, 142, 114, 0.3); transform: translateY(-1px); }
     .copy-btn {
       background: rgba(255, 209, 148, 0.14);
       border: 1px solid rgba(255, 209, 148, 0.32);
@@ -305,12 +301,8 @@
       cursor: pointer;
       transition: background 0.15s ease, transform 0.15s ease;
     }
-    .copy-btn:hover {
-      background: rgba(255, 209, 148, 0.28);
-      transform: translateY(-1px);
-    }
-    
-    /* Mobile Responsive Stacking */
+    .copy-btn:hover { background: rgba(255, 209, 148, 0.28); transform: translateY(-1px); }
+
     @media (max-width: 980px) {
       .page-layout { flex-direction: column; align-items: center; }
       .card { order: 1; max-width: 460px; }
@@ -318,11 +310,26 @@
       .left-column { order: 3; max-width: 460px; width: 100%; }
     }
   </style>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7b495bc590a04187ae89926fda4c01c2"}'></script><!-- End Cloudflare Web Analytics -->  
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7b495bc590a04187ae89926fda4c01c2"}'></script>
 </head>
 <body>
-  <div class="page-layout">
+  <!-- SECRET OWNER DASHBOARD -->
+  <section class="admin-dashboard" id="admin-dashboard">
+    <h2>📊 Sunsets &amp; Side-Eyes — Live Owner Stats</h2>
+    <div class="stats-grid">
+      <div class="stat-item"><span class="stat-num" id="stat-visits">0</span><span class="stat-label">Total Visits</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-facebook">0</span><span class="stat-label">Facebook Clicks</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-instagram">0</span><span class="stat-label">Instagram Clicks</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-tiktok">0</span><span class="stat-label">TikTok Clicks</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-youtube">0</span><span class="stat-label">YouTube Clicks</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-email">0</span><span class="stat-label">Email Clicks</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-copies">0</span><span class="stat-label">Quotes Copied</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-messages">0</span><span class="stat-label">Notes Sent</span></div>
+    </div>
+  </section>
 
+  <div class="page-layout">
     <!-- LEFT COLUMN: Message Box -->
     <div class="left-column">
       <aside class="form-card">
@@ -368,11 +375,11 @@
       </blockquote>
 
       <div class="links">
-        <a href="https://facebook.com/SunsetsAndSideEyes" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://instagram.com/sunsetsandsideeyes" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://tiktok.com/@sunsetsandsideeyes" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://youtube.com/@sunsetsandsideeyes" target="_blank" rel="noopener">YouTube</a>
-        <a href="mailto:lovelysouls@sunsetsandsideeyes.com">💖 &nbsp;Email Us&nbsp; 💖</a>
+        <a href="https://facebook.com/SunsetsAndSideEyes" target="_blank" rel="noopener" onclick="trackEvent('facebook')">Facebook</a>
+        <a href="https://instagram.com/SunsetsAndSideEyes" target="_blank" rel="noopener" onclick="trackEvent('instagram')">Instagram</a>
+        <a href="https://tiktok.com/@sunsetsandsideeyes" target="_blank" rel="noopener" onclick="trackEvent('tiktok')">TikTok</a>
+        <a href="https://youtube.com/@sunsetsandsideeyes" target="_blank" rel="noopener" onclick="trackEvent('youtube')">YouTube</a>
+        <a href="mailto:lovelysouls@sunsetsandsideeyes.com" onclick="trackEvent('email')">💖 &nbsp;Email Us&nbsp; 💖</a>
       </div>
 
       <footer>
@@ -404,7 +411,7 @@
         </div>
       </aside>
     </div>
-
+  </div>
   <script>
     const upliftingQuotes = [
       "“Even the darkest night will end and the sun will rise—usually right after you finally put the kettle on.”",
@@ -458,7 +465,6 @@
       "“You are not behind—you are right on schedule for your own story.”",
       "“Keep your face toward the sunshine, and let the shadows fall behind you.”"
     ];
-
     const sideEyeQuotes = [
       "“I’m not saying I’m judging, I’m just quietly taking mental notes for my future autobiography.”",
       "“My face has no volume control—if my mouth stays polite, my eyebrows will happily do the talking.”",
@@ -528,11 +534,12 @@
         document.getElementById("sideeye-quote").textContent = sideEyeQuotes[sideEyeIdx];
       }
     }
-    
+
     function copyQuote(elementId, btn) {
       const quoteText = document.getElementById(elementId).textContent;
       const shareText = `${quoteText}\n— Sunsets & Side-Eyes™ (sunsetsandsideeyes.com)`;
       navigator.clipboard.writeText(shareText).then(() => {
+        trackEvent("copies");
         const originalText = btn.textContent;
         btn.textContent = "✅ Copied to share!";
         setTimeout(() => {
@@ -540,7 +547,34 @@
         }, 2000);
       });
     }
-    
+
+    // Live Click & Visit Counter
+    const NAMESPACE = "sunsetsandsideeyes-live";
+    const SECRET_KEY = "lovelysouls2026";
+    const COUNTER_BASE = "api.https://counterapi.dev/v1";
+
+    function trackEvent(metric) {
+      fetch(`${COUNTER_BASE}/${NAMESPACE}/${metric}/up`).catch(() => {});
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAdmin = urlParams.get("admin") === SECRET_KEY;
+
+    if (isAdmin) {
+      document.getElementById("admin-dashboard").style.display = "block";
+      const metrics = ["visits", "facebook", "instagram", "tiktok", "youtube", "email", "copies", "messages"];
+      metrics.forEach(async (m) => {
+        try {
+          const res = await fetch(`${COUNTER_BASE}/${NAMESPACE}/${m}`);
+          const data = await res.json();
+          document.getElementById(`stat-${m}`).textContent = data.count || 0;
+        } catch (e) {}
+      });
+    } else {
+      trackEvent("visits");
+    }
+
+    // Smooth In-Page Web3Forms Submission
     const form = document.getElementById("contact-form");
     const statusBox = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
@@ -554,7 +588,7 @@
       const json = JSON.stringify(Object.fromEntries(formData));
 
       try {
-        const response = await fetch("https://api.web3forms.com/submit", {
+        const response = await fetch("api.https://web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -565,6 +599,7 @@
         const result = await response.json();
 
         if (response.status === 200) {
+          trackEvent("messages");
           form.reset();
           statusBox.style.display = "block";
           statusBox.style.background = "rgba(114, 239, 178, 0.18)";
@@ -577,7 +612,7 @@
         statusBox.style.display = "block";
         statusBox.style.background = "rgba(255, 107, 107, 0.2)";
         statusBox.style.borderColor = "rgba(255, 107, 107, 0.5)";
-        statusBox.textContent = "Error: " + error.message;
+        statusBox.textContent = "Oops! Something went wrong—please try again or email lovelysouls@sunsetsandsideeyes.com directly.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send to Lovely Souls Inbox ✨";
