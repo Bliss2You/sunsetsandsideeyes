@@ -551,7 +551,7 @@
     // Live Click & Visit Counter
     const NAMESPACE = "sunsetsandsideeyes-live";
     const SECRET_KEY = "lovelysouls2026";
-    const COUNTER_BASE = "api.https://counterapi.dev/v1";
+    const COUNTER_BASE = "https://api.counterapi.dev/v1";
 
     function trackEvent(metric) {
       fetch(`${COUNTER_BASE}/${NAMESPACE}/${metric}/up`).catch(() => {});
